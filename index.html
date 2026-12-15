@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muito Arte Digital · Sábado 20 de marzo de 2027 · Muito Radio, Chacarita</title>
+<meta name="description" content="Muito Arte Digital: muestra de arte digital + DJ sets. Sábado 20 de marzo de 2027, de 20:00 a 01:00, en Muito Radio, Charlone 34, Chacarita, Buenos Aires.">
+<meta name="theme-color" content="#F7F6F0">
+<meta property="og:title" content="Muito Arte Digital">
+<meta property="og:description" content="Muestra de arte digital + DJ sets. Sábado 20 de marzo de 2027, 20:00 a 01:00. Muito Radio, Charlone 34, Chacarita.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F7F6F0'/%3E%3Cellipse cx='16' cy='16' rx='9' ry='10' fill='%23000'/%3E%3C/svg%3E">
+
+<style>
+/* ---------- Fuentes (locales) ---------- */
+@font-face{font-family:"Archivo Narrow";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/archivo-narrow-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Archivo Narrow";font-weight:700;font-style:normal;font-display:swap;src:url("assets/fonts/archivo-narrow-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Archivo Narrow";font-weight:700;font-style:italic;font-display:swap;src:url("assets/fonts/archivo-narrow-latin-700-italic.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2")}
+
+/* ---------- Identidad ---------- */
+:root{
+  --negro:#000;
+  --papel:#F7F6F0;
+  --gris:#808080;
+  /* u = unidad de la grilla: 15 px en el diseño de escritorio (1440) */
+  --u:min(calc(100vw / 96), 17px);
+  --nav-h:calc(var(--u) * 4.9);
+  --an:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (max-width:899px){
+  :root{ --u:min(calc(100vw / 26), 20px); --nav-h:calc(var(--u) * 3); }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--negro);font-family:var(--an);font-weight:400;font-size:calc(var(--u)*2);line-height:calc(var(--u)*3);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:focus-visible{outline:calc(var(--u)*.2) solid currentColor;outline-offset:calc(var(--u)*.3)}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--u);top:-10em;background:var(--negro);color:var(--papel);padding:var(--u) calc(var(--u)*2);z-index:100;font-weight:700}
+.skip:focus{top:var(--u)}
+
+/* ---------- Tipos ---------- */
+.eti{font-family:var(--mono);font-size:var(--u);line-height:calc(var(--u)*2);text-transform:uppercase;letter-spacing:0}
+.eti--gris{color:var(--gris)}
+.dato{font-family:var(--mono);font-size:calc(var(--u)*2);line-height:calc(var(--u)*3)}
+.t-titulo{font-weight:700;font-size:calc(var(--u)*6);line-height:calc(var(--u)*6);letter-spacing:-.03em}
+.t-sub{font-weight:700;font-size:calc(var(--u)*4);line-height:calc(var(--u)*4);letter-spacing:-.02em}
+.cuerpo{font-size:calc(var(--u)*2);line-height:calc(var(--u)*3)}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:var(--u) calc(var(--u)*2);font-family:var(--an);font-weight:700;font-size:calc(var(--u)*2);line-height:calc(var(--u)*3);letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;border:0;cursor:pointer;transition:background-color .15s,color .15s}
+.btn--relleno{background:var(--negro);color:var(--papel);box-shadow:inset 0 0 0 calc(var(--u)*.14) var(--negro)}
+.btn--relleno:hover{background:var(--papel);color:var(--negro)}
+.btn--contorno{background:transparent;color:var(--negro);box-shadow:inset 0 0 0 calc(var(--u)*.14) var(--negro)}
+.btn--contorno:hover{background:var(--negro);color:var(--papel)}
+.btn--invertido{background:var(--papel);color:var(--negro);box-shadow:inset 0 0 0 calc(var(--u)*.14) var(--papel)}
+.btn--invertido:hover{background:transparent;color:var(--papel)}
+
+/* ---------- Logos (SVG exportados del Figma) ---------- */
+.logo-i{display:block;height:auto;width:calc(var(--u)*11.2)}
+.logo-s{display:block;height:auto}
+
+/* ---------- Navegación ---------- */
+.nav{position:sticky;top:0;z-index:50;background:var(--papel);height:var(--nav-h)}
+.nav__in{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*4);max-width:calc(var(--u)*96);margin:0 auto}
+.nav__links{display:flex;gap:calc(var(--u)*2.1)}
+.nav__links a{font-family:var(--mono);font-size:calc(var(--u)*1.4);line-height:calc(var(--u)*2.4);text-transform:uppercase;padding:calc(var(--u)*.4) 0;border-bottom:calc(var(--u)*.14) solid transparent}
+.nav__links a:hover{border-bottom-color:currentColor}
+.nav__btn{display:none;padding:calc(var(--u)*.5) calc(var(--u)*1.6);font-size:calc(var(--u)*2.8);line-height:calc(var(--u)*3.2)}
+.burger{display:none}
+.menu{display:none}
+
+/* ---------- Secciones ---------- */
+.sec{padding:calc(var(--u)*6) calc(var(--u)*4) calc(var(--u)*8)}
+.sec--negro{background:var(--negro);color:var(--papel)}
+.in{max-width:calc(var(--u)*88);margin:0 auto}
+.head{display:grid;grid-template-columns:calc(var(--u)*27) 1fr;column-gap:calc(var(--u)*2)}
+.head > .eti{padding-top:calc(var(--u)*.4)}
+
+/* Portada */
+.hero{position:relative;overflow:hidden;background:var(--papel)}
+.hero__mass{display:block;width:100%;height:auto}
+.hero__logo{position:absolute;left:5.556%;top:65.1%;width:68.06%;height:auto}
+.hero__m{display:none}
+.info{max-width:calc(var(--u)*96);margin:0 auto;padding:0 calc(var(--u)*4) calc(var(--u)*4)}
+.info__sep{height:calc(var(--u)*.14);background:var(--gris);margin-bottom:calc(var(--u)*2)}
+.info .t-sub{margin-bottom:calc(var(--u)*2)}
+.info__datos{display:flex;justify-content:space-between;align-items:flex-end;gap:calc(var(--u)*2)}
+.info__datos p{font-family:var(--mono);font-size:calc(var(--u)*2);line-height:calc(var(--u)*3)}
+.info__btns{display:flex;gap:var(--u)}
+
+/* De qué va */
+.evento{display:grid;grid-template-columns:calc(var(--u)*27) 1fr;column-gap:calc(var(--u)*2)}
+.evento h2{margin-bottom:calc(var(--u)*3)}
+.evento__txt{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*2)}
+
+/* Programa */
+.prog__head{margin-bottom:calc(var(--u)*6)}
+.prog__row{display:flex;justify-content:space-between;gap:calc(var(--u)*3)}
+.prog__col h3{margin-bottom:var(--u)}
+.prog__col li{margin-bottom:var(--u)}
+.prog__col--hora{text-align:right}
+.circuito{width:calc(var(--u)*16.73);flex:none;margin-top:calc(var(--u)*.4)}
+.circuito svg{width:100%;height:auto}
+
+/* Espacios */
+.esp__head{margin-bottom:calc(var(--u)*4)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);column-gap:calc(var(--u)*2);align-items:start}
+.card figure{margin:0 0 var(--u);aspect-ratio:308/380;background:var(--gris);overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .eti{margin-bottom:var(--u)}
+.card h3{margin-bottom:var(--u)}
+.card .medidas{margin-bottom:var(--u)}
+
+/* Cómo llegar */
+.llegar__head{margin-bottom:calc(var(--u)*4)}
+.llegar__grid{display:grid;grid-template-columns:calc(var(--u)*27) 1fr;column-gap:calc(var(--u)*2);align-items:start}
+.transp{display:flex;flex-direction:column;gap:calc(var(--u)*2)}
+.transp .btn{align-self:flex-start;margin-top:calc(var(--u)*0)}
+.mapa{background:var(--gris);aspect-ratio:885/420;overflow:hidden}
+.mapa iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(1) contrast(1.05)}
+
+/* Entradas */
+.ent__head{margin-bottom:calc(var(--u)*3)}
+.ent__grid{display:grid;grid-template-columns:calc(var(--u)*27) 1fr;column-gap:calc(var(--u)*2)}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);padding:var(--u) 0;border-bottom:calc(var(--u)*.07) solid var(--gris)}
+.ent__grid .btn{margin-top:calc(var(--u)*2)}
+
+/* Muito Radio */
+.muito__txt h2{margin-bottom:calc(var(--u)*3)}
+.muito__redes{margin-top:calc(var(--u)*4)}
+.red{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*2) 0;border-bottom:calc(var(--u)*.14) solid var(--negro);transition:padding .2s}
+.red:first-child{border-top:calc(var(--u)*.14) solid var(--negro)}
+.red .t-sub{transition:letter-spacing .2s}
+.red:hover .dato{text-decoration:underline;text-underline-offset:.25em}
+.red .dato{white-space:nowrap}
+
+/* Pie */
+.pie{background:var(--negro);color:var(--papel)}
+.pie__in{max-width:calc(var(--u)*96);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*1.4) calc(var(--u)*4) calc(var(--u)*1.6);gap:calc(var(--u)*2)}
+.pie__logo-s{display:block;width:calc(var(--u)*7.2)}
+.pie__logo-s img{width:100%;height:auto}
+.pie a:hover{text-decoration:underline;text-underline-offset:.25em}
+
+/* ---------- Mobile ---------- */
+@media (max-width:899px){
+  body{font-size:calc(var(--u)*1.6);line-height:calc(var(--u)*2.4)}
+  .cuerpo,.dato{font-size:calc(var(--u)*1.6);line-height:calc(var(--u)*2.4)}
+  .info__datos p{font-size:calc(var(--u)*1.45);line-height:calc(var(--u)*2.4)}
+  .t-titulo{font-size:calc(var(--u)*4);line-height:calc(var(--u)*4)}
+  .t-sub{font-size:calc(var(--u)*3);line-height:calc(var(--u)*3)}
+  .btn{font-size:calc(var(--u)*2);line-height:calc(var(--u)*3)}
+
+  .nav__in{padding:0 calc(var(--u)*2)}
+  .nav__links,.nav__btn{display:none}
+  .logo-i{width:calc(var(--u)*6.6)}
+  .burger{display:flex;flex-direction:column;gap:calc(var(--u)*.37);background:none;border:0;padding:calc(var(--u)*.7) 0 calc(var(--u)*.7) calc(var(--u)*.7);cursor:pointer;color:inherit}
+  .burger span{display:block;width:calc(var(--u)*1.4);height:calc(var(--u)*.1);background:currentColor}
+  .menu{position:fixed;inset:0;z-index:80;background:var(--negro);color:var(--papel);padding:calc(var(--u)*1.5) calc(var(--u)*2) calc(var(--u)*3);flex-direction:column;gap:calc(var(--u)*3);overflow:auto;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;display:flex}
+  .menu.is-open{visibility:visible;opacity:1}
+  .menu__bar{display:flex;justify-content:space-between;align-items:center}
+  .menu__bar img{width:calc(var(--u)*8)}
+  .menu__close{background:none;border:0;color:inherit;font-family:var(--mono);font-size:var(--u);text-transform:uppercase;cursor:pointer;padding:var(--u) 0 var(--u) var(--u)}
+  .menu a.l{display:block;padding:var(--u) 0;border-bottom:calc(var(--u)*.07) solid var(--gris);font-weight:700;font-size:calc(var(--u)*3);line-height:calc(var(--u)*3);letter-spacing:-.02em}
+  .menu .btn{width:100%}
+
+  .hero__mass{width:100%;height:calc(var(--u)*22);object-fit:cover;object-position:right top}
+  .hero__logo{display:none}
+  .hero__m{display:block;padding:calc(var(--u)*2) calc(var(--u)*2) 0}
+  .hero__m .display{font-weight:700;font-size:calc(var(--u)*6);line-height:calc(var(--u)*5.6);letter-spacing:-.03em;text-transform:uppercase}
+  .info{padding:calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*3)}
+  .info__sep{margin-bottom:calc(var(--u)*2)}
+  .info .t-sub{margin-bottom:calc(var(--u)*2);max-width:12em}
+  .info__datos{flex-direction:column;align-items:stretch;gap:calc(var(--u)*2)}
+  .info__btns{flex-direction:column}
+  .info__btns .btn{width:100%}
+
+  .sec{padding:calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*4)}
+  .head,.evento,.llegar__grid,.ent__grid{display:block}
+  .head > .eti,.evento > .eti{margin-bottom:calc(var(--u)*2);padding-top:0}
+  .evento h2{margin-bottom:calc(var(--u)*2)}
+  .evento__txt{display:block}
+  .evento__txt p + p{margin-top:calc(var(--u)*2)}
+  .evento{padding-bottom:calc(var(--u)*2)}
+
+  .prog__head{margin-bottom:calc(var(--u)*3)}
+  .prog__row{flex-direction:column;gap:calc(var(--u)*3)}
+  .prog__col--hora{text-align:left}
+  .circuito{width:calc(var(--u)*22);margin:0}
+
+  .cards{grid-template-columns:1fr;row-gap:calc(var(--u)*3)}
+  .card figure{aspect-ratio:330/300}
+  .esp__head{margin-bottom:calc(var(--u)*2)}
+
+  .llegar__head{margin-bottom:calc(var(--u)*2)}
+  .transp{margin-bottom:calc(var(--u)*2)}
+  .transp .btn{align-self:stretch}
+  .mapa{aspect-ratio:330/300}
+
+  .ent__head{margin-bottom:calc(var(--u)*2)}
+  .ent__grid .btn{width:100%}
+
+  .muito__txt h2{margin-bottom:calc(var(--u)*2)}
+  .muito__redes{margin-top:calc(var(--u)*2)}
+  .red{padding:calc(var(--u)*1.5) 0}
+  .red .t-sub{font-size:calc(var(--u)*2.4);line-height:calc(var(--u)*2.4)}
+  .red .dato{font-size:var(--u);line-height:calc(var(--u)*2)}
+
+  .pie__in{flex-direction:column;align-items:flex-start;gap:calc(var(--u)*1.2);padding:calc(var(--u)*1.4) calc(var(--u)*2) calc(var(--u)*1.6)}
+  .pie__logo-s{width:calc(var(--u)*5.6)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#evento">Saltar al contenido</a>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="top">
+  <div class="nav__in">
+    <a href="#inicio" aria-label="Muito Arte Digital, ir al inicio"><img class="logo-i" src="assets/logo-inline.svg" alt="Muito Arte Digital" width="705" height="102"></a>
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="#evento">De qué va</a>
+      <a href="#programa">Programa</a>
+      <a href="#espacios">Espacios</a>
+      <a href="#llegar">Cómo llegar</a>
+      <a href="#muito">Muito Radio</a>
+    </nav>
+    <a href="#entrada" class="btn btn--relleno nav__btn">Entradas</a>
+    <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Menú mobile -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú">
+  <div class="menu__bar">
+    <img class="logo-s" src="assets/logo-stacked.svg" alt="Muito Arte Digital" width="705" height="290">
+    <button class="menu__close" type="button">Cerrar ×</button>
+  </div>
+  <div>
+    <a class="l" href="#evento">De qué va</a>
+    <a class="l" href="#programa">Programa</a>
+    <a class="l" href="#espacios">Espacios</a>
+    <a class="l" href="#llegar">Cómo llegar</a>
+    <a class="l" href="#muito">Muito Radio</a>
+  </div>
+  <a class="btn btn--invertido" href="#entrada">Entradas</a>
+</div>
+
+<main>
+<!-- ================= PORTADA ================= -->
+<section id="inicio" aria-labelledby="h1">
+  <div class="hero">
+    <img class="hero__mass" src="assets/masa-puntos.png" alt="" width="2880" height="1840" fetchpriority="high">
+    <h1 class="sr-only" id="h1">Muito Arte Digital</h1>
+    <img class="hero__logo" src="assets/logo-inline.svg" alt="" aria-hidden="true" width="705" height="102">
+    <div class="hero__m" aria-hidden="true"><div class="display">Muito<br>Arte<br>Digital</div></div>
+  </div>
+  <div class="info">
+    <div class="info__sep"></div>
+    <p class="t-sub">Muestra de arte digital + DJ sets</p>
+    <div class="info__datos">
+      <div>
+        <p>[Sábado 20.03.2027]</p>
+        <p>20:00 – 01:00</p>
+        <p>Muito Radio, Charlone 34</p>
+      </div>
+      <div class="info__btns">
+        <a class="btn btn--relleno" href="#entrada">Entradas</a>
+        <a class="btn btn--contorno" href="#llegar">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DE QUÉ VA ================= -->
+<section id="evento" class="sec" aria-labelledby="h-evento">
+  <div class="in evento">
+    <p class="eti">01 / De qué va</p>
+    <div>
+      <h2 class="t-titulo" id="h-evento">Una noche de arte digital y música.</h2>
+      <div class="evento__txt cuerpo">
+        <p>Muito Arte Digital es una noche de arte digital y música en Muito Radio, en Chacarita, que se hace una sola vez. Funciona como una muestra para recorrer, con obras de arte digital y de estética internet en la planta principal, y a la vez como una salida nocturna, con barra en el patio.</p>
+        <p>La gente circula entre la muestra, la barra y las salas, mientras en el estudio de radio suenan los DJ sets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAMA ================= -->
+<section id="programa" class="sec sec--negro" aria-labelledby="h-programa">
+  <div class="in">
+    <div class="head prog__head">
+      <p class="eti">02 / Programa</p>
+      <h2 class="t-titulo" id="h-programa">Sábado 20.03.2027, de 20:00 a 01:00.</h2>
+    </div>
+    <div class="prog__row">
+      <div class="prog__col">
+        <h3 class="t-sub">Exposición</h3>
+        <ul class="dato">
+          <li>[Artista 1]</li><li>[Artista 2]</li><li>[Artista 3]</li><li>[Artista 4]</li>
+        </ul>
+      </div>
+      <div class="circuito" aria-hidden="true">
+        <svg viewBox="0 0 251 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="26" r="4.5"/><path d="M9.5 26H90L120 6H241.5"/><circle cx="246" cy="6" r="4.5"/></svg>
+      </div>
+      <div class="prog__col">
+        <h3 class="t-sub">DJ sets</h3>
+        <ul class="dato"><li>[DJ 1]</li><li>[DJ 2]</li></ul>
+      </div>
+      <div class="prog__col prog__col--hora">
+        <h3 class="t-sub">Horario</h3>
+        <ul class="dato"><li>20:00&nbsp; Apertura</li><li>01:00&nbsp; Cierre</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ESPACIOS ================= -->
+<section id="espacios" class="sec" aria-labelledby="h-espacios">
+  <div class="in">
+    <div class="head esp__head">
+      <p class="eti">03 / Espacios</p>
+      <h2 class="t-titulo" id="h-espacios">Cuatro espacios para recorrer.</h2>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <figure><img src="assets/img/planta.jpg" alt="Planta principal de Muito: sala amplia con ventanales, un banco bajo y dos pufs negros" width="1400" height="1050" loading="lazy"></figure>
+        <p class="eti">01 / Planta</p>
+        <h3 class="t-sub">Planta principal</h3>
+        <p class="eti eti--gris medidas">15 × 5,2 m</p>
+        <p class="cuerpo">Exposición de arte digital y de estética internet.</p>
+      </article>
+      <article class="card">
+        <figure><img src="assets/img/showroom.jpg" alt="Showroom: módulo de policarbonato con una pieza impresa al fondo" width="618" height="546" loading="lazy"></figure>
+        <p class="eti">02 / Showroom</p>
+        <h3 class="t-sub">Showroom</h3>
+        <p class="eti eti--gris medidas">3,5 × 2,7 m</p>
+        <p class="cuerpo">Sala oscura con una instalación interactiva que se juega desde el celular.</p>
+      </article>
+      <article class="card">
+        <figure><img src="assets/img/estudio.jpg" alt="Estudio de radio: un DJ frente a sus equipos, con cortinas rojas al fondo" width="1400" height="1050" loading="lazy"></figure>
+        <p class="eti">03 / Estudio</p>
+        <h3 class="t-sub">Estudio de radio</h3>
+        <p class="eti eti--gris medidas">8,6 × 2,9 m</p>
+        <p class="cuerpo">DJ sets, sets en vivo y transmisiones.</p>
+      </article>
+      <article class="card">
+        <figure><img src="assets/img/patio.jpg" alt="Vista hacia el patio desde el interior, con una planta y ventanales" width="1400" height="1050" loading="lazy"></figure>
+        <p class="eti">04 / Patio</p>
+        <h3 class="t-sub">Patio</h3>
+        <p class="eti eti--gris medidas">7,3 × 2,9 m</p>
+        <p class="cuerpo">La barra, con salida desde la sala de exposición.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CÓMO LLEGAR ================= -->
+<section id="llegar" class="sec" aria-labelledby="h-llegar">
+  <div class="in">
+    <div class="head llegar__head">
+      <p class="eti">04 / Cómo llegar</p>
+      <h2 class="t-titulo" id="h-llegar">Charlone 34, Chacarita.</h2>
+    </div>
+    <div class="llegar__grid">
+      <div class="transp">
+        <div><p class="eti eti--gris">Subte</p><p class="cuerpo">Línea B, estación Dorrego</p></div>
+        <div><p class="eti eti--gris">Tren</p><p class="cuerpo">Línea Urquiza, estación Federico Lacroze</p></div>
+        <div><p class="eti eti--gris">Colectivos</p><p class="cuerpo">151, 19, 39, 71, 111, 127, 42, 108, 65</p></div>
+        <a class="btn btn--contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Charlone+34+Chacarita+Buenos+Aires" target="_blank" rel="noopener noreferrer">Abrir en Maps</a>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa: Charlone 34, Chacarita, Buenos Aires" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.742193766383!2d-58.4458705!3d-34.585389299999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb5ede2a9f095%3A0x624468955a1a33f7!2sCharlone%2034%2C%20C1427BXB%20Cdad.%20Aut%C3%B3noma%20de%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1797354199444!5m2!1ses!2sar" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENTRADAS ================= -->
+<section id="entrada" class="sec" aria-labelledby="h-entrada">
+  <div class="in">
+    <div class="head ent__head">
+      <p class="eti">05 / Entradas</p>
+      <h2 class="t-sub" id="h-entrada">Entradas.</h2>
+    </div>
+    <div class="ent__grid">
+      <span aria-hidden="true"></span>
+      <div>
+        <div class="fila"><span class="cuerpo">Entrada anticipada</span><span class="dato">$8.000</span></div>
+        <div class="fila"><span class="cuerpo">Entrada en puerta</span><span class="dato">$10.000</span></div>
+        <!-- PENDIENTE: reemplazar # por el link de venta de la entrada anticipada -->
+        <a class="btn btn--contorno" href="#entrada">Comprar anticipada</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MUITO RADIO ================= -->
+<section id="muito" class="sec" aria-labelledby="h-muito">
+  <div class="in">
+    <div class="evento muito__txt">
+      <p class="eti">06 / Muito Radio</p>
+      <div>
+        <h2 class="t-titulo" id="h-muito">Muito Radio.</h2>
+        <p class="cuerpo">Radio independiente y comunitaria de Buenos Aires, fundada en 2020, con foco en la escena electrónica underground local y global y una perspectiva trans-feminista.</p>
+      </div>
+    </div>
+    <div class="evento muito__redes">
+      <span aria-hidden="true"></span>
+      <div>
+        <a class="red" href="https://muitoradio.com" target="_blank" rel="noopener noreferrer"><span class="t-sub">Sitio web</span><span class="dato">muitoradio.com&nbsp;↗</span></a>
+        <a class="red" href="https://www.instagram.com/muitoradio/" target="_blank" rel="noopener noreferrer"><span class="t-sub">Instagram</span><span class="dato">@muitoradio&nbsp;↗</span></a>
+        <a class="red" href="https://soundcloud.com/muitoradio" target="_blank" rel="noopener noreferrer"><span class="t-sub">SoundCloud</span><span class="dato">/muitoradio&nbsp;↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= PIE ================= -->
+<footer class="pie">
+  <div class="pie__in">
+    <a class="pie__logo-s" href="#inicio" aria-label="Muito Arte Digital, volver al inicio"><img src="assets/logo-stacked.svg" alt="Muito Arte Digital" width="705" height="290"></a>
+    <p class="eti">Muito Radio, Charlone 34, Chacarita</p>
+    <a class="eti" href="#inicio">Volver al inicio ↑</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var menu = document.getElementById('menu');
+  var openBtn = document.querySelector('.burger');
+  var closeBtn = document.querySelector('.menu__close');
+  if (!menu || !openBtn) return;
+  function setOpen(o) {
+    menu.classList.toggle('is-open', o);
+    openBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
+    document.body.style.overflow = o ? 'hidden' : '';
+    if (o) { closeBtn.focus(); } else { openBtn.focus({ preventScroll: true }); }
+  }
+  openBtn.addEventListener('click', function () { setOpen(true); });
+  closeBtn.addEventListener('click', function () { setOpen(false); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) { menu.classList.remove('is-open'); openBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) setOpen(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 900 && menu.classList.contains('is-open')) setOpen(false); });
+})();
+</script>
+</body>
+</html>
